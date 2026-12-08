@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One usage ring: fills to the percentage, % in the middle, CPU/RAM/GPU label underneath.
+     Use it like:  <local:UsageRing Label="CPU" Size="40" />  then set .Value from code. -->
+<UserControl
+    x:Class="ParadiseGameLauncher.UsageRing"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Spacing="4" HorizontalAlignment="Center">
+        <Grid HorizontalAlignment="Center">
+            <!-- Background = the faint full circle behind the colored part -->
+            <ProgressRing x:Name="Ring"
+                          IsIndeterminate="False"
+                          Minimum="0"
+                          Maximum="100"
+                          Background="#33FFFFFF" />
+            <TextBlock x:Name="PercentText"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="SemiBold" />
+        </Grid>
+
+        <!-- Label sits under the ring so it stays readable even on the small nav bar rings -->
+        <TextBlock x:Name="LabelText"
+                   HorizontalAlignment="Center"
+                   Opacity="0.8" />
+    </StackPanel>
+</UserControl>
