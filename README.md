@@ -81,6 +81,12 @@ Windows puts it under `Packages\...` because the app is packaged.
 
 Deleting `games.json` is safe: it's rebuilt on the next start.
 
+## Credits
+
+- Hardware monitoring uses [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), licensed under the [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+- Cover art comes from [SteamGridDB](https://www.steamgriddb.com/), using each user's own API key.
+- Paradise Game Launcher is not affiliated with Valve, Epic Games, GOG, Ubisoft, Microsoft or SteamGridDB. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+
 ## Project structure
 
 ```

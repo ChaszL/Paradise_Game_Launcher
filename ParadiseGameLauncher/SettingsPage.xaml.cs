@@ -120,7 +120,7 @@ public sealed partial class SettingsPage : Page
         Background = theme.BackgroundBrush();
 
         Brush islandBrush = theme.NavBarBrush();
-        foreach (Border island in new[] { ColorsIsland, CoversIsland, FolderIsland, ApiKeyIsland, LaunchersIsland, HardwareIsland, RescanIsland })
+        foreach (Border island in new[] { ColorsIsland, CoversIsland, FolderIsland, ApiKeyIsland, LaunchersIsland, HardwareIsland, RescanIsland, AboutIsland })
             island.Background = islandBrush;
 
         AccentSwatch.Background = theme.AccentBrush();

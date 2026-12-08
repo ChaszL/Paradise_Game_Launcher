@@ -162,6 +162,26 @@
                 </Border>
             </Grid>
 
+            <!-- ===== About / third-party credits ===== -->
+            <Border x:Name="AboutIsland" Style="{StaticResource Island}">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="About &amp; third-party licenses" Style="{StaticResource IslandTitle}" />
+                    <TextBlock Style="{StaticResource Hint}">
+                        Hardware monitoring uses
+                        <Hyperlink NavigateUri="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitorLib</Hyperlink>,
+                        licensed under the
+                        <Hyperlink NavigateUri="https://www.mozilla.org/en-US/MPL/2.0/">Mozilla Public License 2.0</Hyperlink>.
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Hint}">
+                        Cover art comes from
+                        <Hyperlink NavigateUri="https://www.steamgriddb.com/">SteamGridDB</Hyperlink>
+                        using your own API key. Artwork belongs to its creators.
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Hint}" Opacity="0.5" FontSize="12"
+                               Text="Paradise Game Launcher is not affiliated with or endorsed by Valve, Epic Games, GOG, Ubisoft, Microsoft or SteamGridDB." />
+                </StackPanel>
+            </Border>
+
         </StackPanel>
     </ScrollViewer>
 </Page>
