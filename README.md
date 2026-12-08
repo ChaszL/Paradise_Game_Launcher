@@ -34,7 +34,7 @@ Notes:
 
 - Windows 10 version 2004 (build 19041) or newer, or Windows 11
 - [Visual Studio 2022](https://visualstudio.microsoft.com/) with the **Windows application development** (WinUI) workload
-- .NET 8 SDK
+- .NET 10 SDK
 
 NuGet packages (restored automatically):
 - `Microsoft.WindowsAppSDK`
