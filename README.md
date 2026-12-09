@@ -81,6 +81,10 @@ Windows puts it under `Packages\...` because the app is packaged.
 
 Deleting `games.json` is safe: it's rebuilt on the next start.
 
+## Privacy
+
+The app has no accounts, ads or analytics. Its only internet connection is to SteamGridDB for cover art, and only when you've entered an API key. See [PRIVACY.md](PRIVACY.md).
+
 ## Credits
 
 - Hardware monitoring uses [LibreHardwareMonitorLib](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), licensed under the [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/).

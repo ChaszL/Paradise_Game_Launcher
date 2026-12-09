@@ -11,9 +11,9 @@ namespace ParadiseGameLauncher;
 public class ThemeSettings
 {
     // Default colors, used for new settings files and to replace invalid values.
-    public const string DefaultBackground = "#121212";
-    public const string DefaultNavBar = "#1E1E1E";
-    public const string DefaultAccent = "#309CD0";
+    public const string DefaultBackground = "#003398";
+    public const string DefaultNavBar = "#121316";
+    public const string DefaultAccent = "#FFFFFF";
 
     // Background of the whole page.
     public string Background { get; set; } = DefaultBackground;

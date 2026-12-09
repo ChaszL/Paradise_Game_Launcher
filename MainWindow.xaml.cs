@@ -14,6 +14,9 @@ namespace ParadiseGameLauncher
         {
             InitializeComponent();
 
+            // Palm tree icon in the title bar (and the taskbar when run as a plain .exe).
+            AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
+
             services = new AppServices();
             services.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this); // for the folder picker
             services.HardwareUpdated += ShowSmallRings;
