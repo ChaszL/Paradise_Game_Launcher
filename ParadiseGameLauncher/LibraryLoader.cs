@@ -24,8 +24,12 @@ public class LibraryLoader
     // Those are kept (with their art) so switching a launcher back on brings them straight back.
     private List<CachedGame> allGames = [];
 
-    // The games to show: alphabetical, without games from launchers switched off in settings.
-    public List<CachedGame> Games => allGames.Where(g => settings.IsLauncherEnabled(g.Source)).ToList();
+    // The games to show: alphabetical, without games from launchers switched off in settings
+    // and without games the user hid.
+    public List<CachedGame> Games => allGames.Where(g => settings.IsLauncherEnabled(g.Source) && !g.IsHidden).ToList();
+
+    // Like Games, but including hidden ones (for Settings > Games, where they can be unhidden).
+    public List<CachedGame> GamesIncludingHidden => allGames.Where(g => settings.IsLauncherEnabled(g.Source)).ToList();
 
     // True while a scan or art download is running (e.g. to show a "Scanning..." message).
     public bool IsRefreshing => refreshing;
@@ -107,15 +111,88 @@ public class LibraryLoader
             return;
         }
 
-        // Only for games that are shown; hidden ones get art if their launcher is switched back on.
+        // Only for games from launchers that are on; those get art if their launcher is switched back on.
+        // Games the user hid are included, so they show up in Settings > Games with a cover.
         using var art = new SteamGridDbService(settings.SteamGridDbApiKey);
-        int added = await art.FillMissingArtAsync(Games);
+        int added = await art.FillMissingArtAsync(GamesIncludingHidden);
 
         Debug.WriteLine($"[LibraryLoader] SteamGridDB added art for {added} games");
         if (added > 0)
         {
             TrySave();
             GamesChanged?.Invoke();
+        }
+    }
+
+    // ---- Edits from Settings > Games. Saved right away, and kept across rescans. ----
+
+    public void SetHidden(CachedGame game, bool hidden)
+    {
+        game.IsHidden = hidden;
+        TrySave();
+        GamesChanged?.Invoke();
+    }
+
+    // Uses an image from the PC as the game's cover. The image is copied into the art folder,
+    // so moving or deleting the original later doesn't break the cover.
+    // Returns false if it couldn't be copied.
+    public bool SetCustomArt(CachedGame game, string imageFile)
+    {
+        string extension = Path.GetExtension(imageFile).ToLowerInvariant();
+        string newPath = Path.Combine(SteamGridDbService.ArtFolder,
+            $"{SteamGridDbService.FileNameFor(game)}_Custom{extension}");
+
+        try
+        {
+            Directory.CreateDirectory(SteamGridDbService.ArtFolder);
+
+            // Picking the custom cover that's already in use: nothing to copy.
+            if (!SamePath(imageFile, newPath))
+                File.Copy(imageFile, newPath, overwrite: true);
+
+            // An older custom cover of another file type (.png -> .jpg) would be left behind otherwise.
+            if (game.CustomArtPath != null && !SamePath(game.CustomArtPath, newPath))
+                DeleteArtFile(game.CustomArtPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Debug.WriteLine($"[LibraryLoader] Couldn't copy cover {imageFile}: {ex.Message}");
+            return false;
+        }
+
+        game.CustomArtPath = newPath;
+        TrySave();
+        GamesChanged?.Invoke();
+        return true;
+    }
+
+    // Goes back to the automatic cover (Steam's cache or SteamGridDB).
+    public void ResetArt(CachedGame game)
+    {
+        if (game.CustomArtPath != null)
+            DeleteArtFile(game.CustomArtPath);
+
+        game.CustomArtPath = null;
+        TrySave();
+        GamesChanged?.Invoke();
+    }
+
+    private static bool SamePath(string a, string b) =>
+        string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase);
+
+    // Deletes a cover image, but only if it's in the app's own art folder: games.json could have
+    // been edited by hand, and the app should never delete a file somewhere else on the PC.
+    private static void DeleteArtFile(string path)
+    {
+        try
+        {
+            string artFolder = Path.GetFullPath(SteamGridDbService.ArtFolder) + Path.DirectorySeparatorChar;
+            if (Path.GetFullPath(path).StartsWith(artFolder, StringComparison.OrdinalIgnoreCase))
+                File.Delete(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Debug.WriteLine($"[LibraryLoader] Couldn't delete {path}: {ex.Message}");
         }
     }
 

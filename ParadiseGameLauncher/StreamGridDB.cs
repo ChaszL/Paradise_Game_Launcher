@@ -52,8 +52,8 @@ public sealed class SteamGridDbService : IDisposable
         // One game at a time, to stay well under SteamGridDB's request limits.
         foreach (CachedGame game in games)
         {
-            if (game.ArtPath != null && File.Exists(game.ArtPath))
-                continue; // already has art (e.g. from Steam's own cache)
+            if (game.CoverPath != null && File.Exists(game.CoverPath))
+                continue; // already has art (e.g. from Steam's own cache, or the user's own image)
 
             if (apiKeyRejected)
                 break;
@@ -217,7 +217,8 @@ public sealed class SteamGridDbService : IDisposable
     // A file-name-safe name for the game, e.g. "Steam_949230".
     // Ids that can't be used in a file name (like a Manual game's shortcut path) are turned
     // into a short code that's always the same for the same Id.
-    private static string FileNameFor(GameInfoInterface game)
+    // Also used by LibraryLoader to name the user's own cover images.
+    internal static string FileNameFor(GameInfoInterface game)
     {
         string id = game.Id;
         if (id.Length > 64 || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)

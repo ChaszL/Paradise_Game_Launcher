@@ -19,6 +19,13 @@ public class CachedGame : GameInfoInterface
     public string? ArtPath { get; set; }
     public bool IsInstalled { get; set; }
 
+    // Set by the user in Settings. Kept across rescans.
+    public bool IsHidden { get; set; }
+    public string? CustomArtPath { get; set; }
+    [JsonIgnore]
+    
+    public string? CoverPath => CustomArtPath != null && File.Exists(CustomArtPath) ? CustomArtPath : ArtPath;
+
     // Copies any game (SteamGame, EpicGame, ...) into a CachedGame.
     public static CachedGame From(GameInfoInterface game) => new()
     {
@@ -71,7 +78,8 @@ public class GameCache
     {
         Directory.CreateDirectory(AppDataFolder);
 
-        List<CachedGame> toSave = games.Select(CachedGame.From).ToList();
+        // CachedGames are saved as they are, so the user's edits (hidden, custom cover) aren't lost.
+        List<CachedGame> toSave = games.Select(g => g as CachedGame ?? CachedGame.From(g)).ToList();
         string json = JsonSerializer.Serialize(toSave, JsonOptions);
 
         // Write to a temp file first, then swap it in. If the app closes mid-write,
@@ -84,6 +92,7 @@ public class GameCache
     // Combines what was saved last time with what a new scan just found:
     //   - new games are added
     //   - games found again are updated (title, launch path, installed) but keep their saved art
+    //     and the user's edits (hidden, custom cover)
     //   - games not found this time are kept, marked as not installed
     public List<CachedGame> Merge(IEnumerable<CachedGame> cached, IEnumerable<GameInfoInterface> found)
     {
@@ -92,7 +101,7 @@ public class GameCache
 
         foreach (CachedGame game in cached)
         {
-            game.IsInstalled = false; 
+            game.IsInstalled = false;
             result[KeyFor(game)] = game;
         }
 
@@ -100,11 +109,14 @@ public class GameCache
         {
             CachedGame fresh = CachedGame.From(game);
 
-            // Keep art that's already been found/downloaded, as long as the file still exists.
-            if (result.TryGetValue(KeyFor(game), out CachedGame? old) &&
-                old.ArtPath != null && File.Exists(old.ArtPath))
+            if (result.TryGetValue(KeyFor(game), out CachedGame? old))
             {
-                fresh.ArtPath = old.ArtPath;
+                // Keep art that's already been found/downloaded, as long as the file still exists.
+                if (old.ArtPath != null && File.Exists(old.ArtPath))
+                    fresh.ArtPath = old.ArtPath;
+
+                fresh.IsHidden = old.IsHidden;
+                fresh.CustomArtPath = old.CustomArtPath;
             }
 
             result[KeyFor(game)] = fresh;

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings: colors on top, then islands for covers / shortcut folder / API key,
-     then launchers / hardware monitor / rescan. Every change is saved to settings.json right away. -->
+<!-- Settings, in two tabs:
+       General – colors on top, then islands for covers / shortcut folder / API key,
+                 then launchers / hardware monitor / rescan, then About.
+       Games   – every game with a Show checkbox and its cover, to hide games or change covers.
+     Every change is saved right away. -->
 <Page
     x:Class="ParadiseGameLauncher.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ParadiseGameLauncher">
 
     <Page.Resources>
         <!-- One "island": rounded box in the nav bar color (background set in code) -->
@@ -23,10 +27,24 @@
         </Style>
     </Page.Resources>
 
-    <ScrollViewer>
-        <StackPanel Padding="24" Spacing="24">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
+        <!-- Title + tabs (stay at the top; each tab scrolls on its own) -->
+        <StackPanel Padding="24,24,24,0" Spacing="8">
             <TextBlock Text="Settings" FontSize="32" FontWeight="Bold" />
+            <SelectorBar x:Name="Tabs" SelectionChanged="Tabs_SelectionChanged">
+                <SelectorBarItem x:Name="GeneralTabItem" Text="General" IsSelected="True" />
+                <SelectorBarItem x:Name="GamesTabItem" Text="Games" />
+            </SelectorBar>
+        </StackPanel>
+
+    <!-- ===================== General tab ===================== -->
+    <ScrollViewer x:Name="GeneralTab" Grid.Row="1">
+        <StackPanel Padding="24" Spacing="24">
 
             <!-- ===== Colors ===== -->
             <Border x:Name="ColorsIsland" Style="{StaticResource Island}">
@@ -184,4 +202,82 @@
 
         </StackPanel>
     </ScrollViewer>
+
+    <!-- ===================== Games tab ===================== -->
+    <Grid x:Name="GamesTab" Grid.Row="1" Visibility="Collapsed" Padding="24,24,24,0" RowSpacing="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="GamesIsland" Style="{StaticResource Island}">
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Edit games" Style="{StaticResource IslandTitle}" />
+                    <TextBlock Text="Untick Show to hide a game from the library. Hidden games stay here, so you can bring them back." Style="{StaticResource Hint}" />
+                    <TextBlock x:Name="GamesCountText" Style="{StaticResource Hint}" />
+                    <TextBlock x:Name="GamesStatus" Style="{StaticResource Hint}" Foreground="#FF6B6B" Visibility="Collapsed" />
+                </StackPanel>
+
+                <ComboBox x:Name="GamesFilterBox" Grid.Column="1" Width="140" VerticalAlignment="Center" SelectionChanged="GamesFilter_SelectionChanged">
+                    <x:String>All games</x:String>
+                    <x:String>Shown</x:String>
+                    <x:String>Hidden</x:String>
+                </ComboBox>
+
+                <AutoSuggestBox x:Name="GamesSearchBox"
+                                Grid.Column="2"
+                                Width="260"
+                                VerticalAlignment="Center"
+                                PlaceholderText="Search games"
+                                QueryIcon="Find"
+                                TextChanged="GamesSearch_TextChanged" />
+            </Grid>
+        </Border>
+
+        <!-- One card per game: cover, Show checkbox, change-cover button.
+             Hidden games' covers are faded (set in code). -->
+        <ScrollViewer Grid.Row="1">
+            <ItemsRepeater x:Name="EditRepeater" Margin="0,0,0,24" ElementPrepared="EditRepeater_ElementPrepared">
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout MinColumnSpacing="16" MinRowSpacing="20" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Width="120" Spacing="4">
+                            <local:GameCover x:Name="EditCover" Game="{Binding}" Size="Small" />
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox x:Name="ShowBox" Content="Show" MinWidth="0" Click="ShowBox_Click" />
+                                <Button Grid.Column="1"
+                                        Padding="8,6"
+                                        VerticalAlignment="Center"
+                                        ToolTipService.ToolTip="Change cover"
+                                        Click="ChangeCover_Click">
+                                    <FontIcon Glyph="&#xEB9F;" FontSize="14" />
+                                </Button>
+                            </Grid>
+                            <!-- Only usable when the game has a cover picked by the user -->
+                            <HyperlinkButton x:Name="ResetCoverLink"
+                                             Content="Use default cover"
+                                             FontSize="12"
+                                             Padding="0"
+                                             Click="ResetCover_Click" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </ScrollViewer>
+    </Grid>
+
+    </Grid>
 </Page>

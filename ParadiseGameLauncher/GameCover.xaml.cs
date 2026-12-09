@@ -62,8 +62,13 @@ public sealed partial class GameCover : UserControl
         // Games that aren't installed anymore are shown faded.
         CoverBox.Opacity = Game == null || Game.IsInstalled ? 1.0 : 0.5;
 
-        LoadImage(Game?.ArtPath, width);
+        // A CachedGame can have the user's own cover; any other game just has its ArtPath.
+        string? art = Game is CachedGame cached ? cached.CoverPath : Game?.ArtPath;
+        LoadImage(art, width);
     }
+
+    // Redraws after the game itself was changed (e.g. a new cover picked in Settings > Games).
+    public void Refresh() => UpdateView();
 
     // Loads the cover image from disk in the background. Until it's loaded (or for good if
     // there's no image) the dark box with the name shows instead.
