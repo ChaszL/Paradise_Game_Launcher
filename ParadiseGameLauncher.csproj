@@ -64,5 +64,15 @@
     <!-- Trimming stays off: it breaks the reflection-based JSON saving (settings/games/recent)
          and LibreHardwareMonitor's WMI/COM hardware reads in Release builds. -->
     <PublishTrimmed>False</PublishTrimmed>
+    <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+    <!-- Off: the Store requires the last version number to be 0. Raise the version by hand
+         in Package.appxmanifest for each Store update (e.g. 0.1.0.0 -> 0.2.0.0). -->
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <GenerateTestArtifacts>True</GenerateTestArtifacts>
+    <AppxBundle>Never</AppxBundle>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
   </PropertyGroup>
 </Project>

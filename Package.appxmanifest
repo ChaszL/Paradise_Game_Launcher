@@ -8,15 +8,15 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="bc9f99d5-5d22-4a93-a933-0313cd59ccaa"
-    Publisher="CN=chasz"
+    Name="Chaszyslab.ParadiseGameLauncher"
+    Publisher="CN=A8A59294-2FEA-4703-A677-B68A79CA5CBD"
     Version="0.1.0.0" />
 
-  <mp:PhoneIdentity PhoneProductId="bc9f99d5-5d22-4a93-a933-0313cd59ccaa" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+  <mp:PhoneIdentity PhoneProductId="d85252c0-e37a-4d16-8a22-949942b4ee00" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>Paradise Game Launcher</DisplayName>
-    <PublisherDisplayName>chasz</PublisherDisplayName>
+    <PublisherDisplayName>Chaszyslab</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
