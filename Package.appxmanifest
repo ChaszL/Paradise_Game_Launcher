@@ -5,18 +5,17 @@
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
-  IgnorableNamespaces="uap rescap systemai">
+  IgnorableNamespaces="uap rescap">
 
   <Identity
     Name="bc9f99d5-5d22-4a93-a933-0313cd59ccaa"
     Publisher="CN=chasz"
-    Version="1.0.0.0" />
+    Version="0.1.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="bc9f99d5-5d22-4a93-a933-0313cd59ccaa" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>ParadiseGameLauncher</DisplayName>
+    <DisplayName>Paradise Game Launcher</DisplayName>
     <PublisherDisplayName>chasz</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -35,13 +34,13 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="ParadiseGameLauncher"
-        Description="ParadiseGameLauncher"
+        DisplayName="Paradise Game Launcher"
+        Description="All your games from Steam, Epic, GOG, Ubisoft and Xbox in one library."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
         <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
-        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#003398" />
       </uap:VisualElements>
     </Application>
   </Applications>
@@ -49,6 +48,5 @@
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
     <rescap:Capability Name="packageQuery" />
-    <systemai:Capability Name="systemAIModels"/>
   </Capabilities>
 </Package>
