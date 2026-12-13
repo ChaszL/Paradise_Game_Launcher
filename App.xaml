@@ -3,7 +3,10 @@
     x:Class="ParadiseGameLauncher.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:local="using:ParadiseGameLauncher">
+    xmlns:local="using:ParadiseGameLauncher"
+    RequestedTheme="Dark">
+    <!-- RequestedTheme="Dark": the app's design is dark (dark nav bar and islands), so text and controls
+         always use the dark theme, even when Windows itself is set to light mode. -->
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
