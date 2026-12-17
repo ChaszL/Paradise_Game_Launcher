@@ -26,7 +26,6 @@ public class MicrosoftGame : GameInfoInterface
 // Scans the computer for installed Microsoft games and returns them as GameInfoInterface objects.
 // These games are installed as Windows app packages, so this asks Windows for every installed
 // package and keeps the ones that have a MicrosoftGame.config file (every Xbox PC game ships one).
-// Needs the "packageQuery" capability in Package.appxmanifest.
 public class MicrosoftLibrary : GameLibraryInterface
 {
     // Packages to leave out even though they look like games.

@@ -17,6 +17,9 @@ namespace ParadiseGameLauncher
             // Palm tree icon in the title bar (and the taskbar when run as a plain .exe).
             AppWindow.SetIcon(System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
 
+            // Dark title bar to match the app, even when Windows is in light mode.
+            AppWindow.TitleBar.PreferredTheme = Microsoft.UI.Windowing.TitleBarTheme.Dark;
+
             services = new AppServices();
             services.WindowHandle = WinRT.Interop.WindowNative.GetWindowHandle(this); // for the folder picker
             services.HardwareUpdated += ShowSmallRings;

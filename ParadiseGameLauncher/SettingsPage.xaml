@@ -185,6 +185,10 @@
                 <StackPanel Spacing="8">
                     <TextBlock Text="About &amp; third-party licenses" Style="{StaticResource IslandTitle}" />
                     <TextBlock Style="{StaticResource Hint}">
+                        App icon and logo designed by Kameron Lee:
+                        <Hyperlink NavigateUri="https://www.kameronleeartist.com">www.kameronleeartist.com</Hyperlink>
+                    </TextBlock>
+                    <TextBlock Style="{StaticResource Hint}">
                         Hardware monitoring uses
                         <Hyperlink NavigateUri="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitorLib</Hyperlink>,
                         licensed under the
