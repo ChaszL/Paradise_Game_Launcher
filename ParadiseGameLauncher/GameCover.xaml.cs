@@ -59,8 +59,16 @@ public sealed partial class GameCover : UserControl
         CoverTitle.Text = Game?.Title ?? "";
         CoverTitle.FontSize = Math.Max(13, width * 0.075);
 
-        // Games that aren't installed anymore are shown faded.
-        CoverBox.Opacity = Game == null || Game.IsInstalled ? 1.0 : 0.5;
+        // Games that aren't installed anymore are shown faded, with the red badge (not faded) on top.
+        bool notInstalled = Game != null && !Game.IsInstalled;
+        CoverBox.Opacity = notInstalled ? 0.5 : 1.0;
+        NotInstalledBadge.Visibility = notInstalled ? Visibility.Visible : Visibility.Collapsed;
+
+        // Badge grows with the cover: 12 px text on Large like the old version, smaller on Small so it fits.
+        double badgeText = Math.Clamp(width * 0.06, 9, 14);
+        NotInstalledText.FontSize = badgeText;
+        NotInstalledBadge.Padding = new Thickness(badgeText * 0.5);
+        NotInstalledBadge.Margin = new Thickness(width * 0.05);
 
         // A CachedGame can have the user's own cover; any other game just has its ArtPath.
         string? art = Game is CachedGame cached ? cached.CoverPath : Game?.ArtPath;
