@@ -93,11 +93,12 @@ public class GameCache
     //   - new games are added
     //   - games found again are updated (title, launch path, installed) but keep their saved art
     //     and the user's edits (hidden, custom cover)
-    //   - games not found this time are kept, marked as not installed
+    //   - games not found this time are kept, marked as not installed (except shortcut games, see below)
     public List<CachedGame> Merge(IEnumerable<CachedGame> cached, IEnumerable<GameInfoInterface> found)
     {
         // Same Id can exist in two launchers, so the key is Source + Id.
         var result = new Dictionary<string, CachedGame>();
+        var foundKeys = new HashSet<string>();
 
         foreach (CachedGame game in cached)
         {
@@ -120,9 +121,14 @@ public class GameCache
             }
 
             result[KeyFor(game)] = fresh;
+            foundKeys.Add(KeyFor(game));
         }
 
+        // Shortcut games are read again from the folder on every scan. One that wasn't found this time
+        // had its shortcut deleted, or is now a duplicate of a launcher game (see
+        // ManualLibrary.MatchToLaunchers), so it's dropped instead of kept as not installed.
         return result.Values
+            .Where(g => g.Source != GameSource.Manual || foundKeys.Contains(KeyFor(g)))
             .OrderBy(g => g.Title, StringComparer.OrdinalIgnoreCase)
             .ToList();
     }

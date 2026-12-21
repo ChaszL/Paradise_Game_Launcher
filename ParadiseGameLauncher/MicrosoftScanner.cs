@@ -19,6 +19,8 @@ public class MicrosoftGame : GameInfoInterface
     public required string GameLaunchPath { get; init; }
     public string? ArtPath { get; init; }
     public bool IsInstalled { get; init; }
+    // The game's Microsoft Store ID (e.g. "9PMF91N3LZ3M"), used to match Xbox app shortcuts to it.
+    public string? StoreId { get; init; }
 }
 
 
@@ -107,11 +109,28 @@ public class MicrosoftLibrary : GameLibraryInterface
                 GameLaunchPath = $"shell:AppsFolder\\{appUserModelId}",
                 ArtPath = null,
                 IsInstalled = package.Status.VerifyIsOK(),
+                StoreId = ReadStoreId(configFile),
             };
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Runtime.InteropServices.COMException)
         {
             return null; // package is broken, mid-update or unreadable, skip it
+        }
+    }
+
+    // The <StoreId> in MicrosoftGame.config, or null if it can't be read.
+    private static string? ReadStoreId(string configFile)
+    {
+        try
+        {
+            return XDocument.Load(configFile)
+                .Descendants()
+                .FirstOrDefault(e => e.Name.LocalName == "StoreId")
+                ?.Value.Trim();
+        }
+        catch (Exception ex) when (ex is IOException or System.Xml.XmlException)
+        {
+            return null;
         }
     }
 
