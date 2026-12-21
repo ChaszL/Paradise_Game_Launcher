@@ -40,6 +40,10 @@ public class AppSettings
     public CoverSize RecentCoverSize { get; set; } = CoverSize.Small;
     public CoverSize LibraryCoverSize { get; set; } = CoverSize.Large;
 
+    // The last welcome (onboarding) the user has seen. 0 = never seen one.
+    // The welcome shows when this is lower than OnboardingDialog.CurrentVersion.
+    public int OnboardingVersion { get; set; } = 0;
+
     // Helper Functions
 
     // True if this launcher should be scanned (and its games shown).
@@ -129,6 +133,9 @@ public class AppSettings
         // A number that isn't one of the sizes (e.g. "LibraryCoverSize": 7) goes back to the default.
         if (!Enum.IsDefined(RecentCoverSize)) RecentCoverSize = CoverSize.Small;
         if (!Enum.IsDefined(LibraryCoverSize)) LibraryCoverSize = CoverSize.Large;
+
+        if (OnboardingVersion < 0)
+            OnboardingVersion = 0;
     }
 }
 

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The welcome shown the first time the app opens (and from Settings > About).
+     Four pages, one visible at a time: Welcome -> Cover art -> Your own games -> All set.
+     The dialog's buttons are Next (primary), Back (secondary) and Skip (close). -->
+<ContentDialog
+    x:Class="ParadiseGameLauncher.OnboardingDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    DefaultButton="Primary"
+    PrimaryButtonClick="Next_Click"
+    SecondaryButtonClick="Back_Click">
+
+    <ContentDialog.Resources>
+        <Style x:Key="PageText" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Opacity" Value="0.85" />
+        </Style>
+    </ContentDialog.Resources>
+
+    <StackPanel Width="440" Spacing="16">
+        <!-- "1 of 4" -->
+        <TextBlock x:Name="StepText" Opacity="0.6" FontSize="12" />
+
+        <!-- ===== 1. Welcome ===== -->
+        <StackPanel x:Name="WelcomePage" Spacing="12">
+            <Image Source="ms-appx:///Assets/Square150x150Logo.png" Width="96" Height="96" HorizontalAlignment="Left" />
+            <TextBlock Text="Welcome to Paradise Game Launcher" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Style="{StaticResource PageText}"
+                       Text="Paradise finds the games you've installed with Steam, Epic Games, GOG, Ubisoft Connect and the Xbox app, and puts them all in one library." />
+            <TextBlock Style="{StaticResource PageText}"
+                       Text="It's looking for your games right now. This quick setup takes a minute, and you can skip any of it." />
+        </StackPanel>
+
+        <!-- ===== 2. Cover art ===== -->
+        <StackPanel x:Name="CoversPage" Spacing="12" Visibility="Collapsed">
+            <TextBlock Text="Cover art" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Style="{StaticResource PageText}"
+                       Text="Steam games get their covers from Steam. Covers for your other games come from SteamGridDB, which needs a free API key." />
+            <TextBlock Style="{StaticResource PageText}">
+                1. Make a free account at SteamGridDB.<LineBreak />
+                2. Open your profile's Preferences, then API, and copy the key.<LineBreak />
+                3. Paste it below.
+            </TextBlock>
+            <HyperlinkButton Content="Get a free key" NavigateUri="https://www.steamgriddb.com/profile/preferences/api" Padding="0" />
+            <PasswordBox x:Name="ApiKeyBox" PlaceholderText="Paste your key here" PasswordRevealMode="Peek" />
+            <TextBlock Style="{StaticResource PageText}" Opacity="0.6" FontSize="12"
+                       Text="Optional. Without a key, those games show their name on a plain cover. You can add a key later in Settings." />
+        </StackPanel>
+
+        <!-- ===== 3. Your own games ===== -->
+        <StackPanel x:Name="FolderPage" Spacing="12" Visibility="Collapsed">
+            <TextBlock Text="Your own games" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Style="{StaticResource PageText}"
+                       Text="Got games Paradise can't find on its own, like emulators or games from other launchers? Put shortcuts to them in a folder and choose it here. Every shortcut in it shows up as a game." />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Content="Choose folder" Click="ChooseFolder_Click" />
+                <TextBlock x:Name="FolderText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="300" Opacity="0.85" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource PageText}" Opacity="0.6" FontSize="12"
+                       Text="Optional. You can choose or change the folder later in Settings." />
+        </StackPanel>
+
+        <!-- ===== 4. All set ===== -->
+        <StackPanel x:Name="DonePage" Spacing="12" Visibility="Collapsed">
+            <TextBlock Text="You're all set" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Style="{StaticResource PageText}"
+                       Text="Click any cover to start that game. Want a quick tour of where everything is?" />
+            <TextBlock Style="{StaticResource PageText}" Opacity="0.6" FontSize="12"
+                       Text="You can see this welcome again from Settings > About." />
+        </StackPanel>
+    </StackPanel>
+</ContentDialog>
