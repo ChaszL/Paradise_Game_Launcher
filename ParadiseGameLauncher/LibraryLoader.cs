@@ -19,6 +19,8 @@ public class LibraryLoader
     private readonly AppSettings settings;
     private readonly GameCache cache = new();
     private bool refreshing;
+    // Set when RefreshAsync is called while one is already running.
+    private bool refreshAgain;
 
     // Every game in games.json, including ones from launchers that are switched off in settings.
     // Those are kept (with their art) so switching a launcher back on brings them straight back.
@@ -57,18 +59,28 @@ public class LibraryLoader
     // Switching one ON also needs RefreshAsync() if it was never scanned before.
     public void LaunchersChanged() => GamesChanged?.Invoke();
 
-    // Step 2: scans for changes and fills in missing art. Safe to call while one is already
-    // running (e.g. Rescan pressed during the startup scan) – the second call is just ignored.
+    // Step 2: scans for changes and fills in missing art.
+    // If it's called while one is already running (e.g. an API key saved during the startup scan),
+    // that call returns straight away and the running refresh goes round once more when it's done,
+    // so the change isn't missed.
     public async Task RefreshAsync()
     {
         if (refreshing)
+        {
+            refreshAgain = true;
             return;
+        }
         refreshing = true;
 
         try
         {
-            await RescanAsync();
-            await FillMissingArtAsync();
+            do
+            {
+                refreshAgain = false;
+                await RescanAsync();
+                await FillMissingArtAsync();
+            }
+            while (refreshAgain);
         }
         catch (Exception ex)
         {

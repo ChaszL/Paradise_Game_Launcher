@@ -273,6 +273,11 @@ public sealed partial class SettingsPage : Page
         services.SaveSettings();
     }
 
+    // ---- About ----
+
+    // MainWindow shows the welcome (over the library) when asked.
+    private void ShowWelcome_Click(object sender, RoutedEventArgs e) => services?.ShowWelcome();
+
     // ---- Rescan ----
 
     private async void Rescan_Click(object sender, RoutedEventArgs e) => await RescanAsync();

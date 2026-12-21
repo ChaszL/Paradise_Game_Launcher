@@ -15,7 +15,7 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
+    <Grid x:Name="Root" Loaded="Root_Loaded">
         <Grid.Resources>
             <!-- Look of the buttons in the side panel: full width, flat, icon + text on the left -->
             <Style x:Key="SideMenuButton" TargetType="Button">
@@ -72,7 +72,7 @@
                             TextChanged="SearchBox_TextChanged" />
 
             <!-- Small rings: stay visible while the big ones scroll away -->
-            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+            <StackPanel x:Name="SmallRings" Grid.Column="3" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
                 <local:UsageRing x:Name="SmallCpuRing" Label="CPU" Size="40" />
                 <local:UsageRing x:Name="SmallRamRing" Label="RAM" Size="40" />
                 <local:UsageRing x:Name="SmallGpuRing" Label="GPU" Size="40" />
@@ -117,5 +117,31 @@
             <!-- The page itself (scrolls inside the page) -->
             <Frame x:Name="PageFrame" />
         </SplitView>
+
+        <!-- ===== Tour (after the welcome): one tip at a time, pointing at the real controls.
+             Targets are set in code (TourTips). Next goes to the following tip. ===== -->
+        <TeachingTip x:Name="MenuTip"
+                     Title="The menu"
+                     Subtitle="Your library, Settings, and the Installed / Not installed filter are all in here."
+                     PreferredPlacement="BottomRight"
+                     ActionButtonContent="Next" CloseButtonContent="End tour"
+                     ActionButtonClick="TourTip_Next" />
+        <TeachingTip x:Name="SearchTip"
+                     Title="Search"
+                     Subtitle="Type part of a game's name to find it."
+                     PreferredPlacement="Bottom"
+                     ActionButtonContent="Next" CloseButtonContent="End tour"
+                     ActionButtonClick="TourTip_Next" />
+        <TeachingTip x:Name="RingsTip"
+                     Title="Your PC at a glance"
+                     Subtitle="Live CPU, RAM and GPU use. The big version, with free disk space, is at the top of the library."
+                     PreferredPlacement="BottomLeft"
+                     ActionButtonContent="Next" CloseButtonContent="End tour"
+                     ActionButtonClick="TourTip_Next" />
+        <TeachingTip x:Name="GamesTip"
+                     Title="Your games"
+                     Subtitle="Click a cover to start the game. To hide a game or pick your own cover, open Settings and go to the Games tab."
+                     PreferredPlacement="Center"
+                     CloseButtonContent="Done" />
     </Grid>
 </Window>

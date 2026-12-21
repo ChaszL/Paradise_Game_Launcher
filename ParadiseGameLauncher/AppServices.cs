@@ -48,6 +48,11 @@ public sealed class AppServices : IDisposable
     // New hardware reading. Fires every HardwareMonitorIntervalMs; also used to update the clock.
     public event Action<HardwareInfo>? HardwareUpdated;
 
+    // "Show welcome again" was pressed in settings (MainWindow shows it).
+    public event Action? WelcomeRequested;
+
+    public void ShowWelcome() => WelcomeRequested?.Invoke();
+
     private readonly HardwareMonitorService hardwareMonitor = new();
     private readonly DispatcherTimer hardwareTimer = new();
     private bool readingHardware;
