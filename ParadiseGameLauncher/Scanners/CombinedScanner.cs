@@ -52,10 +52,27 @@ public class CombinedScanner
             .Select(library => library.Source)
             .ToHashSet();
 
-        // Put every launcher's games into one list, then check the shortcuts against it:
-        // duplicates of launcher games are left out, and shortcuts to uninstalled games are marked.
         List<GameInfoInterface> games = results.SelectMany(found => found ?? []).ToList();
-        return ManualLibrary.MatchToLaunchers(games, scanned);
+
+        // Shortcuts can open games in launchers that are switched off. Those launchers' games stay
+        // hidden, but their records are still read (only when a shortcut needs them), so those
+        // shortcuts get the real installed status instead of always counting as installed.
+        List<GameLibraryInterface> neededForShortcuts = libraries
+            .Where(library => !settings.IsLauncherEnabled(library.Source)
+                && games.OfType<ManualGame>().Any(shortcut => shortcut.LinkedSource == library.Source))
+            .ToList();
+
+        List<GameInfoInterface>?[] checkResults = await Task.WhenAll(
+            neededForShortcuts.Select(library => Task.Run(() => ScanOne(library))));
+
+        List<GameInfoInterface> checkOnlyGames = checkResults.SelectMany(found => found ?? []).ToList();
+        scanned.UnionWith(neededForShortcuts
+            .Where((library, i) => checkResults[i] != null)
+            .Select(library => library.Source));
+
+        // Check the shortcuts against the launcher games: duplicates of shown launcher games are
+        // left out, and shortcuts to uninstalled games are marked. Only shown games are returned.
+        return ManualLibrary.MatchToLaunchers(games, checkOnlyGames, scanned);
     }
 
     // Runs one launcher's scanner. Any error is caught here so it can't stop the other launchers.
