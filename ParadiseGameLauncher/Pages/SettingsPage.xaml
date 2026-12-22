@@ -202,6 +202,7 @@
                     <TextBlock Style="{StaticResource Hint}" Opacity="0.5" FontSize="12"
                                Text="Paradise Game Launcher is not affiliated with or endorsed by Valve, Epic Games, GOG, Ubisoft, Microsoft or SteamGridDB." />
                     <Button Content="Show Onboarding again" Margin="0,8,0,0" Click="ShowWelcome_Click" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Hint}" Opacity="0.5" FontSize="12" Margin="0,8,0,0" IsTextSelectionEnabled="True" />
                 </StackPanel>
             </Border>
 

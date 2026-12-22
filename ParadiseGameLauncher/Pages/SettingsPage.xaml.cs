@@ -44,6 +44,22 @@ public sealed partial class SettingsPage : Page
     public SettingsPage()
     {
         InitializeComponent();
+        VersionText.Text = $"Version {GetAppVersion()}";
+    }
+
+    // The version from Package.appxmanifest. Running without a package (rare, e.g. some debug
+    // setups) has no package version, so the program's own version is used instead.
+    private static string GetAppVersion()
+    {
+        try
+        {
+            var v = Windows.ApplicationModel.Package.Current.Id.Version;
+            return $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
+        }
+        catch (InvalidOperationException)
+        {
+            return System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "unknown";
+        }
     }
 
     private AppSettings Settings => services!.Settings;

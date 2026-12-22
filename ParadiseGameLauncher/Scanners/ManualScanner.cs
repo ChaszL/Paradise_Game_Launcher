@@ -78,11 +78,16 @@ public class ManualLibrary : GameLibraryInterface
     }
 
     // Runs after every launcher has been scanned (see CombinedScanner). For each shortcut:
-    //   - its game was also found through its launcher -> the shortcut is left out, so the game isn't
+    //   - its game was also found through a shown launcher -> the shortcut is left out, so the game isn't
     //     shown twice (the launcher's copy has the cover art and the real installed status)
+    //   - it opens a game in a switched-off launcher (checkOnlyGames) -> the shortcut stays, with that
+    //     launcher's installed status
     //   - it opens a game in a launcher that was scanned, but that launcher doesn't have it -> not installed
+    // games = what the shown launchers (and the shortcuts) found; only these are returned.
+    // checkOnlyGames = games of switched-off launchers, read only to check shortcuts against.
     // scannedLaunchers = the launchers whose scan worked; for the others nothing is known, so nothing changes.
-    public static List<GameInfoInterface> MatchToLaunchers(List<GameInfoInterface> games, IReadOnlySet<GameSource> scannedLaunchers)
+    public static List<GameInfoInterface> MatchToLaunchers(List<GameInfoInterface> games,
+        List<GameInfoInterface> checkOnlyGames, IReadOnlySet<GameSource> scannedLaunchers)
     {
         List<GameInfoInterface> launcherGames = games.Where(g => g.Source != GameSource.Manual).ToList();
         var result = new List<GameInfoInterface>(launcherGames);
@@ -90,10 +95,14 @@ public class ManualLibrary : GameLibraryInterface
         foreach (ManualGame shortcut in games.OfType<ManualGame>())
         {
             if (launcherGames.Any(game => IsSameGame(shortcut, game)))
-                continue; 
+                continue;
 
             if (shortcut.LinkedSource is GameSource source && scannedLaunchers.Contains(source))
-                shortcut.IsInstalled = false;
+            {
+                // Matched by launcher ID only: a shortcut to a file keeps its own (direct) file check.
+                GameInfoInterface? linked = checkOnlyGames.FirstOrDefault(game => IsSameGame(shortcut, game));
+                shortcut.IsInstalled = linked?.IsInstalled ?? false;
+            }
 
             result.Add(shortcut);
         }
