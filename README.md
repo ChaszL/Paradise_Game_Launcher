@@ -113,27 +113,33 @@ The app has no accounts, ads or analytics. Its only internet connection is to St
 ParadiseGameLauncher/
 ├── MainWindow.xaml(.cs)        Window: nav bar, side menu, page area
 └── ParadiseGameLauncher/
-    ├── LibraryPage.xaml(.cs)    Dashboard, Recently played, library grid
-    ├── SettingsPage.xaml(.cs)   Settings page (General and Games tabs)
-    ├── OnboardingDialog.xaml(.cs) Welcome shown on first launch (the tour is in MainWindow)
-    ├── GameCover.xaml(.cs)      One game cover (image + name + "NOT INSTALLED" badge)
-    ├── UsageRing.xaml(.cs)      One CPU / RAM / GPU ring
+    ├── Pages/
+    │   ├── LibraryPage.xaml(.cs)      Dashboard, Recently played, library grid
+    │   ├── SettingsPage.xaml(.cs)     Settings page (General and Games tabs)
+    │   ├── OnboardingDialog.xaml(.cs) Welcome shown on first launch (the tour is in MainWindow)
+    │   ├── GameCover.xaml(.cs)        One game cover (image + name + "NOT INSTALLED" badge)
+    │   └── UsageRing.xaml(.cs)        One CPU / RAM / GPU ring
     │
-    ├── AppServices.cs           Everything the pages share (settings, library, search, hardware timer)
-    ├── LibraryLoader.cs         Startup flow: cache → scan → merge → art → save
-    ├── CombinedScanner.cs       Runs every launcher scanner at once
-    ├── SteamScanner.cs          ┐
-    ├── EpicScanner.cs           │
-    ├── GogScanner.cs            │ One scanner per launcher
-    ├── UbisoftScanner.cs        │
-    ├── MicrosoftScanner.cs      │
-    ├── ManualScanner.cs         ┘ (also matches shortcuts to launcher games)
-    ├── GameInfoInterface.cs     Shared interfaces + GameSource enum
-    ├── GameCache.cs             games.json: load, save, merge
-    ├── RecentlyPlayed.cs        recent.json
-    ├── AppSettings.cs           settings.json + cover sizes
-    ├── ThemeColors.cs           Theme colors and hex helpers
-    ├── StreamGridDB.cs          SteamGridDB art download + caching
-    ├── GameLauncher.cs          Starts any game
-    └── HardwareMonitor.cs       CPU / GPU / RAM / storage readings
+    ├── Scanners/
+    │   ├── GameInfoInterface.cs       Shared interfaces + GameSource enum
+    │   ├── CombinedScanner.cs         Runs every launcher scanner at once
+    │   ├── SteamScanner.cs            ┐
+    │   ├── EpicScanner.cs             │
+    │   ├── GogScanner.cs              │ One scanner per launcher
+    │   ├── UbisoftScanner.cs          │
+    │   ├── MicrosoftScanner.cs        │
+    │   └── ManualScanner.cs           ┘ (also matches shortcuts to launcher games)
+    │
+    ├── Settings/
+    │   ├── AppSettings.cs             settings.json + cover sizes
+    │   ├── ThemeColors.cs             Theme colors and hex helpers
+    │   ├── GameCache.cs               games.json: load, save, merge
+    │   └── RecentlyPlayed.cs          recent.json
+    │
+    └── Services/
+        ├── AppServices.cs             Everything the pages share (settings, library, search, hardware timer)
+        ├── LibraryLoader.cs           Startup flow: cache → scan → merge → art → save
+        ├── StreamGridDB.cs            SteamGridDB art download + caching
+        ├── GameLauncher.cs            Starts any game
+        └── HardwareMonitor.cs         CPU / GPU / RAM / storage readings
 ```
