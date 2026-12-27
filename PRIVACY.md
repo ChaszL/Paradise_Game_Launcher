@@ -1,6 +1,6 @@
 # Privacy Policy — Paradise Game Launcher
 
-_Last updated: December 9, 2026_
+_Last updated: December 27, 2026_
 
 Paradise Game Launcher is a Windows app that shows the games installed on your PC in one library. This policy explains what information the app uses and where it goes.
 
@@ -10,9 +10,9 @@ Paradise Game Launcher is a Windows app that shows the games installed on your P
 
 To build your library, the app reads:
 
-- The library files and Windows registry entries of installed game launchers (Steam, Epic Games, GOG, Ubisoft Connect), to find installed games.
+- The library files and Windows registry entries of installed game launchers (Steam, Epic Games, GOG, Ubisoft Connect), to find installed games. For the Epic Games Launcher (including the version from the Microsoft Store), this includes its list of installed games and its locally saved game catalog, which the app uses only to look up game names. The app does not read your Epic login or account details.
 - The list of apps installed from the Microsoft Store / Xbox app, to find games among them.
-- Shortcuts in a folder you choose in Settings (optional).
+- Shortcuts in a folder you choose in Settings (optional). To show whether a shortcut's game is installed, the app checks it against that game's launcher, even if you turned that launcher off in Settings. Games from launchers you turned off are still not shown.
 - Your PC's current CPU, GPU and memory usage and free disk space, to show them on the dashboard. These readings are only shown on screen; they are not saved or sent anywhere.
 
 ## What the app saves on your PC
