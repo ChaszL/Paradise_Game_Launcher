@@ -358,7 +358,7 @@ public sealed partial class SettingsPage : Page
                 2 => g.IsHidden,  // Hidden
                 _ => true,        // All games
             })
-            .Where(g => search.Length == 0 || g.Title.Contains(search, StringComparison.OrdinalIgnoreCase))
+            .Where(g => GameSearch.Matches(g.Title, search))
             .ToList();
 
         EditRepeater.ItemsSource = null;

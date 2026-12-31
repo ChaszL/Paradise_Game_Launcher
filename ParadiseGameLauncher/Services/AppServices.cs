@@ -76,7 +76,7 @@ public sealed class AppServices : IDisposable
             LibraryFilter.NotInstalled => !g.IsInstalled,
             _ => true,
         })
-        .Where(g => SearchText.Length == 0 || g.Title.Contains(SearchText, StringComparison.OrdinalIgnoreCase))
+        .Where(g => GameSearch.Matches(g.Title, SearchText))
         .ToList();
 
     public void SetSearch(string text)
